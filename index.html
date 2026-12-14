@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titkos kaland</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(160deg,#09121f,#20394e);
+color:#f5f5f5;
+font-family:Georgia,serif;
+min-height:100vh;
+}
+main{
+position:relative;
+max-width:600px;
+margin:auto;
+padding:40px 22px;
+text-align:center;
+}
+h1{
+font-size:44px;
+font-weight:normal;
+}
+h2{
+color:#dfc38b;
+font-weight:normal;
+}
+p,li{
+font-family:Arial,sans-serif;
+line-height:1.8;
+color:#d5e0e9;
+}
+small{
+letter-spacing:4px;
+color:#dfc38b;
+}
+.card{
+background:#ffffff09;
+border:1px solid #ffffff25;
+border-radius:18px;
+padding:22px;
+margin:22px 0;
+}
+ul{
+text-align:left;
+padding-left:22px;
+}
+#countdown{
+font-size:24px;
+color:#dfc38b;
+line-height:1.6;
+}
+.snow{
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20px 30px,white 50%,transparent),
+radial-gradient(1px 1px at 80px 90px,white 50%,transparent),
+radial-gradient(2px 2px at 150px 50px,white 50%,transparent);
+background-size:190px 140px;
+opacity:.35;
+animation:snow 12s linear infinite;
+}
+@keyframes snow{
+to{background-position:0 140px}
+}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<main>
+
+<small>TOP SECRET • 2027</small>
+
+<h1>Boldog születésnapot, Cuki!</h1>
+
+<p>Apple Watchra számítottál?</p>
+
+<p>Ezúttal nem egy órát kapsz,
+hanem valami sokkal értékesebbet:
+együtt töltött időt.</p>
+
+<div style="font-size:48px">✈️</div>
+
+<h1>Egy titkos kaland vár rád.</h1>
+
+<p>Az úti cél egyelőre szigorúan titkos.
+De néhány dolgot már most elárulhatok...</p>
+
+<div class="card">
+<small>INDULÁS ÉS ÉRKEZÉS</small>
+<h2>2027. január 23–25.</h2>
+<p>3 nap • 2 éjszaka • 2 fő</p>
+</div>
+
+<div class="card">
+<small>INDULÁSIG HÁTRAVAN</small>
+<p id="countdown"></p>
+</div>
+
+<div class="card">
+<h2>❄️ Időjárás</h2>
+<p>Téli hidegre készülj!
+Meleg ruhákra és kényelmes cipőre
+biztosan szükséged lesz.</p>
+</div>
+
+<div class="card">
+<h2>🧳 Csomagolási lista</h2>
+<ul>
+<li>Meleg télikabát</li>
+<li>Pulóverek</li>
+<li>Hosszú nadrágok</li>
+<li>Sapka, sál és kesztyű</li>
+<li>Meleg zoknik</li>
+<li>Kényelmes, vízálló cipő</li>
+<li>Alsónemű és alvós ruha</li>
+<li>Tisztálkodási eszközök</li>
+<li>Telefon és töltő</li>
+<li>Érvényes személyi igazolvány</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🔒 Az úti cél</h2>
+<p>SZIGORÚAN TITKOS</p>
+<p>A repülőjegyek megvannak.
+A szállás lefoglalva.
+Neked csak annyi a dolgod,
+hogy összepakolj és velem gyere.</p>
+</div>
+
+<h2>Csak te és én. ❤️</h2>
+<p>Szeretlek!</p>
+<small>DÓRI</small>
+
+</main>
+
+<script>
+const departure =
+new Date("2027-01-23T00:00:00+01:00").getTime();
+
+function update(){
+const diff=departure-Date.now();
+if(diff<=0){
+document.getElementById("countdown").innerText=
+"Elérkezett a nagy nap!";
+return;
+}
+const d=Math.floor(diff/86400000);
+const h=Math.floor(diff/3600000)%24;
+const m=Math.floor(diff/60000)%60;
+const s=Math.floor(diff/1000)%60;
+document.getElementById("countdown").innerText=
+d+" nap • "+h+" óra • "+m+" perc • "+s+" mp";
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
