@@ -137,7 +137,7 @@ hogy összepakolj és velem gyere.</p>
 
 <script>
 const departure =
-new Date("2027-01-23T10:35:00+01:00").getTime();
+new Date("2026-01-23T10:35:00+01:00").getTime();
 
 function update(){
 const diff=departure-Date.now();
@@ -146,11 +146,6 @@ if(diff<=0){
 document.getElementById("countdown").parentElement.innerHTML=`
 <small>ELÉRKEZETT A NAGY NAP!</small>
 <h2>✈️ Kalandra fel, szerelmem!</h2>
-<p>Most már elárulhatom, hová viszlek...</p>
-<h1 style="color:#dfc38b">
-Krakkóba megyünk!
-</h1>
-<p>Szeretlek cuki! ❤️</p>
 `;
 
 document.querySelectorAll(".card").forEach(card=>{
@@ -158,7 +153,6 @@ if(card.textContent.includes("SZIGORÚAN TITKOS")){
 card.innerHTML=`
 <h2>🔓 A titokra fény derült!</h2>
 <p>Úti célunk: Krakkó, Lengyelország.</p>
-<p>Vár ránk három csodás nap együtt!</p>
 `;
 }
 });
