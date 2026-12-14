@@ -141,20 +141,44 @@ new Date("2027-01-23T10:35:00+01:00").getTime();
 
 function update(){
 const diff=departure-Date.now();
+
 if(diff<=0){
-document.getElementById("countdown").innerText=
-"Elérkezett a nagy nap!";
+document.getElementById("countdown").parentElement.innerHTML=`
+<small>ELÉRKEZETT A NAGY NAP!</small>
+<h2>✈️ Kalandra fel, szerelmem!</h2>
+<p>A bőröndöket elő, irány a repülőtér!</p>
+<p>Most már elárulhatom, hová viszlek...</p>
+<h1 style="color:#dfc38b">
+🇵🇱 Krakkóba megyünk!
+</h1>
+<p>Boldog születésnapot, szerelmem! ❤️</p>
+`;
+
+document.querySelectorAll(".card").forEach(card=>{
+if(card.textContent.includes("SZIGORÚAN TITKOS")){
+card.innerHTML=`
+<h2>🔓 A titokra fény derült!</h2>
+<p>Úti célunk: Krakkó, Lengyelország.</p>
+<p>Vár ránk három csodás nap együtt!</p>
+`;
+}
+});
+
+clearInterval(timer);
 return;
 }
+
 const d=Math.floor(diff/86400000);
 const h=Math.floor(diff/3600000)%24;
 const m=Math.floor(diff/60000)%60;
 const s=Math.floor(diff/1000)%60;
+
 document.getElementById("countdown").innerText=
 d+" nap • "+h+" óra • "+m+" perc • "+s+" mp";
 }
+
+const timer=setInterval(update,1000);
 update();
-setInterval(update,1000);
 </script>
 </body>
 </html>
